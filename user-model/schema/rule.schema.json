@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "user-model rule (one line of rules.jsonl)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "scope", "when", "do", "autonomy", "kind", "source", "support", "confidence", "status", "evidence", "expires_if_unseen_days"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*(\\.[a-z0-9][a-z0-9-]*)+$", "maxLength": 80},
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["account", "contexts", "projects"],
+      "properties": {
+        "account": {"enum": ["both", "personal", "corporate"]},
+        "contexts": {"type": "array", "items": {"type": "string", "pattern": "^(\\*|[a-z0-9][a-z0-9-]*)$"}},
+        "projects": {"type": "array", "items": {"type": "string", "minLength": 1, "maxLength": 200}}
+      }
+    },
+    "when": {"type": "string", "minLength": 3, "maxLength": 240},
+    "do": {"type": "string", "minLength": 3, "maxLength": 300},
+    "autonomy": {"enum": ["act", "act-notify", "draft", "ask"]},
+    "kind": {"enum": ["approval-default", "rejection-default", "format", "priority", "delegation", "intervention", "output-shape"]},
+    "source": {"enum": ["stated", "inferred"]},
+    "support": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["for", "against", "sessions", "last_seen"],
+      "properties": {
+        "for": {"type": "integer", "minimum": 0},
+        "against": {"type": "integer", "minimum": 0},
+        "sessions": {"type": "integer", "minimum": 0},
+        "last_seen": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"}
+      }
+    },
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "status": {"enum": ["candidate", "active", "pinned", "retired"]},
+    "evidence": {"type": "array", "items": {"type": "string", "pattern": "^[A-Za-z0-9._/:@\\-]+(#[A-Za-z0-9._:\\-]+)?$", "maxLength": 200}},
+    "expires_if_unseen_days": {"type": "integer", "minimum": 1}
+  }
+}

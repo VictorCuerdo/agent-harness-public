@@ -1,0 +1,23 @@
+{
+  "_comment": "Third-party skills used by the original harness. Not copied here: clone the source at the pinned commit, check the licence, and link the folder into ~/.agents/skills. 'verified' says whether the URL was recorded by the installer (true) or is the best-known upstream that you should confirm (false).",
+  "skills": [
+    {"name": "impeccable", "source": "https://github.com/pbakaus/impeccable", "commit": "620ba1f", "license": "Apache-2.0", "verified": true,
+     "note": "lean docs install: SKILL.md + references only; detectors run via npx at use time"},
+    {"name": "motion-craft", "source": "https://github.com/emilkowalski/skills", "commit": "da80201", "license": "MIT", "verified": true,
+     "note": "6 of 8 sub-skills merged; the 2 non-motion ones skipped"},
+    {"name": "web-interface-guidelines", "source": "https://github.com/vercel-labs/web-interface-guidelines", "commit": "4e799d4", "license": "MIT", "verified": true,
+     "note": "thin SKILL.md authored locally over 3 verbatim guidance files"},
+    {"name": "taste-study", "source": "https://github.com/senlindesign/taste-skill", "commit": "6dce223", "license": "NONE (no licence file upstream; README shows an MIT badge only)", "verified": true,
+     "note": "upstream skill name `taste`; all rights reserved by the author: personal use only, do not redistribute. Needs the Playwright MCP."},
+    {"name": "hallmark", "source": "https://github.com/Nutlope/hallmark", "commit": "aeb42fb", "license": "MIT", "verified": false,
+     "note": "author Nutlope, v1.1.0; the installer recorded author and commit but not the URL"},
+    {"name": "gpt-taste", "source": "https://github.com/Leonxlnx/taste-skill (tasteskill.dev)", "commit": "e988add", "license": "MIT", "verified": false,
+     "note": "GPT/Codex variant (about 7.8 KB SKILL.md); the larger default variant was deliberately not used"}
+  ],
+  "tools": [
+    {"name": "codebase-memory-mcp", "used_by": "graph/cg", "license": "MIT", "source": "not recorded; install the CLI yourself and point CG_BIN at it", "verified": false}
+  ],
+  "derived": [
+    {"name": "lazy-ladder", "from": "ponytail (DietrichGebert/ponytail, MIT)", "note": "distilled into our own skill; MIT attribution kept in the skill; upstream not tracked, not copied"}
+  ]
+}

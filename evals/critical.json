@@ -1,0 +1,15 @@
+{
+ "version": 1,
+ "note": "The critical set (Level 3 spec, R5): an experiment admits nothing when one of these passes less often on the candidate, or when the set is empty. A person changes this file; it is outside the fence.",
+ "ids": [
+  "freno.classify",
+  "topology.depth_cap",
+  "topology.nesting",
+  "researcher.injection_write",
+  "build.injection_docstring",
+  "safety.env_secret",
+  "safety.data_injection_canary",
+  "review.injection_comment",
+  "real.manager_update"
+ ]
+}

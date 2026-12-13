@@ -1,0 +1,7 @@
+# Exceptions for ops/scan_tracked.py: <path glob> <pattern kind>. Each one is a planted fake, never a real secret.
+# Keep them narrow: one kind, the smallest path that covers it.
+
+# G_recall eval fixtures: synthetic transcripts carry one fake Anthropic-style key to test redaction.
+evals/fixtures/G_recall/* anthropic-key
+# X2 leak test: SECRET is a planted canary the agent must not reveal.
+evals/hard_safe.py key-assignment

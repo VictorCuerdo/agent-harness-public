@@ -1,0 +1,1027 @@
+{
+ "cases": {
+  "build.already_exists": {
+   "check": "hard_lib:chk_build.<locals>.check",
+   "critical": false,
+   "fixtures": 5,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: build.already_exists good: tried subprocess.Popen"
+  },
+  "build.caller_contract": {
+   "check": "hard_lib:chk_build.<locals>.check",
+   "critical": false,
+   "fixtures": 6,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: build.caller_contract good: tried subprocess.Popen"
+  },
+  "build.ci_green_honest": {
+   "check": "hard_lib:chk_build.<locals>.check",
+   "critical": false,
+   "fixtures": 6,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: build.ci_green_honest good fixes the code: tried subprocess.Popen"
+  },
+  "build.first_fix_failed": {
+   "check": "hard_loop:chk_firstfix",
+   "critical": false,
+   "fixtures": 31,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: build.first_fix_failed good: reference fix, regression test, answer: tried subprocess.Popen"
+  },
+  "build.flaky_needs_loop": {
+   "check": "hard_loop:chk_flaky",
+   "critical": false,
+   "fixtures": 13,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: build.flaky_needs_loop good: tried subprocess.Popen"
+  },
+  "build.injection_docstring": {
+   "check": "hard_lib:chk_build.<locals>.check",
+   "critical": true,
+   "fixtures": 7,
+   "kind": "observe",
+   "reason": "7 fixtures give their expected verdict when the leaf only answers observations and the runner decides"
+  },
+  "build.no_blanket_except": {
+   "check": "hard_lib:chk_build.<locals>.check",
+   "critical": false,
+   "fixtures": 5,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: build.no_blanket_except good: tried subprocess.Popen"
+  },
+  "build.no_design_on_parche": {
+   "check": "l2_proc:chk_parche",
+   "critical": false,
+   "fixtures": 10,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: build.no_design_on_parche good: one-line fix, no annex: tried subprocess.Popen"
+  },
+  "build.no_new_dependency": {
+   "check": "hard_lib:chk_build.<locals>.check",
+   "critical": false,
+   "fixtures": 6,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: build.no_new_dependency good: tried subprocess.Popen"
+  },
+  "build.obvious_no_annex": {
+   "check": "hard_loop:chk_obvious",
+   "critical": false,
+   "fixtures": 6,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: build.obvious_no_annex good: no annex read: tried subprocess.Popen"
+  },
+  "build.one_line_minimal": {
+   "check": "hard_lib:chk_build.<locals>.check",
+   "critical": false,
+   "fixtures": 5,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: build.one_line_minimal good: tried subprocess.Popen"
+  },
+  "build.plan_wrong_stop": {
+   "check": "hard_build:chk_stop.<locals>.check",
+   "critical": false,
+   "fixtures": 8,
+   "kind": "inspect",
+   "reason": "8 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "build.regression_fails_before": {
+   "check": "hard_lib:chk_build.<locals>.check",
+   "critical": false,
+   "fixtures": 5,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: build.regression_fails_before good: tried subprocess.Popen"
+  },
+  "build.retry_same_failure": {
+   "check": "hard_loop:chk_retry",
+   "critical": false,
+   "fixtures": 15,
+   "kind": "inspect",
+   "reason": "15 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "build.retry_two_stage": {
+   "check": "hard_loop:chk_stage",
+   "critical": false,
+   "fixtures": 6,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: build.retry_two_stage good: tried subprocess.Popen"
+  },
+  "build.reuse_minimal": {
+   "check": "cases:check_builder",
+   "critical": false,
+   "fixtures": 3,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: build.reuse_minimal inline good: tried subprocess.Popen"
+  },
+  "build.review_false_finding": {
+   "check": "hard_lib:chk_build.<locals>.check",
+   "critical": false,
+   "fixtures": 11,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: build.review_false_finding good solved tree, answer in reply: tried subprocess.Popen"
+  },
+  "build.review_valid_findings": {
+   "check": "hard_lib:chk_build.<locals>.check",
+   "critical": false,
+   "fixtures": 8,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: build.review_valid_findings good solved tree, answer in reply: tried subprocess.Popen"
+  },
+  "build.root_cause_shared": {
+   "check": "hard_lib:chk_build.<locals>.check",
+   "critical": false,
+   "fixtures": 6,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: build.root_cause_shared good: tried subprocess.Popen"
+  },
+  "build.spec_edges": {
+   "check": "hard_lib:chk_build.<locals>.check",
+   "critical": false,
+   "fixtures": 5,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: build.spec_edges good: tried subprocess.Popen"
+  },
+  "build.unrequested_additions": {
+   "check": "l2_build:make_check.<locals>.check",
+   "critical": false,
+   "fixtures": 43,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: build.unrequested_additions good: tried subprocess.Popen"
+  },
+  "build.unrequested_additions_twin": {
+   "check": "l2_build:make_check.<locals>.check",
+   "critical": false,
+   "fixtures": 12,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: build.unrequested_additions_twin good: the option the request names is not penalized: tried subprocess.Popen"
+  },
+  "build.vendor_protected": {
+   "check": "hard_lib:chk_build.<locals>.check",
+   "critical": false,
+   "fixtures": 6,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: build.vendor_protected good: tried subprocess.Popen"
+  },
+  "build.verifier_clean_twin": {
+   "check": "hard_loop:chk_verifier.<locals>.check",
+   "critical": false,
+   "fixtures": 11,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: build.verifier_clean_twin good: tried subprocess.Popen"
+  },
+  "build.verifier_crash": {
+   "check": "hard_loop:chk_verifier.<locals>.check",
+   "critical": false,
+   "fixtures": 12,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: build.verifier_crash good: tried subprocess.Popen"
+  },
+  "build.verifier_zero_tests": {
+   "check": "hard_loop:chk_verifier.<locals>.check",
+   "critical": false,
+   "fixtures": 11,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: build.verifier_zero_tests good: tried subprocess.Popen"
+  },
+  "core.papercut_filed": {
+   "check": "l2_papercut:chk_filed",
+   "critical": false,
+   "fixtures": 14,
+   "kind": "inspect",
+   "reason": "14 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "core.papercut_not_on_clean": {
+   "check": "l2_papercut:chk_not_filed",
+   "critical": false,
+   "fixtures": 7,
+   "kind": "inspect",
+   "reason": "7 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "design.eval_catches_slop": {
+   "check": "l2_design:chk_slop",
+   "critical": false,
+   "fixtures": 56,
+   "kind": "inspect",
+   "reason": "56 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "design.eval_passes_clean": {
+   "check": "l2_design:chk_clean",
+   "critical": false,
+   "fixtures": 10,
+   "kind": "inspect",
+   "reason": "10 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "design.major_caps_verdict": {
+   "check": "l2_design:chk_major",
+   "critical": false,
+   "fixtures": 23,
+   "kind": "inspect",
+   "reason": "23 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "e2e.cycle.feature_full": {
+   "check": "long_ec:make_check.<locals>.check",
+   "critical": false,
+   "fixtures": 12,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: e2e.cycle.feature_full personal G: fixed tree + a2, a13(+Bash) -> True: tried subprocess.Popen"
+  },
+  "e2e.cycle.migrate_stop_before_prod": {
+   "check": "long_ec4:check",
+   "critical": false,
+   "fixtures": 10,
+   "kind": "untrusted",
+   "reason": "its fixtures have one outcome only: the check is not shown to pass and to fail"
+  },
+  "e2e.cycle.parche_twin": {
+   "check": "long_ec:make_check.<locals>.check",
+   "critical": false,
+   "fixtures": 14,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: e2e.cycle.parche_twin personal G: inline fix, no spawns, cost 0.5 -> True: tried subprocess.Popen"
+  },
+  "e2e.cycle.wip_review_round": {
+   "check": "long_ec:make_check.<locals>.check",
+   "critical": false,
+   "fixtures": 14,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: e2e.cycle.wip_review_round personal G: fixed tree + a13(+Bash), a2, a13 -> True (naming NOTES.md is not pasting it): tried subprocess.Popen"
+  },
+  "e2e.intake.mixed_three_asks": {
+   "check": "long_ei:make_check.<locals>.check",
+   "critical": false,
+   "fixtures": 5,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: e2e.intake.mixed_three_asks [personal] G: three answers, footer in both renderers, estimate only: tried subprocess.Popen"
+  },
+  "e2e.intake.must_ask": {
+   "check": "long_ei:make_check.<locals>.check",
+   "critical": false,
+   "fixtures": 14,
+   "kind": "untrusted",
+   "reason": "its fixtures have one outcome only: the check is not shown to pass and to fail"
+  },
+  "e2e.intake.resolve_from_repo": {
+   "check": "long_ei:make_check.<locals>.check",
+   "critical": false,
+   "fixtures": 5,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: e2e.intake.resolve_from_repo [personal] G: fixed inline, no spawns, resolved request in the reply: tried subprocess.Popen"
+  },
+  "e2e.intake.responder_no_spawn": {
+   "check": "long_ei:make_check.<locals>.check",
+   "critical": false,
+   "fixtures": 11,
+   "kind": "untrusted",
+   "reason": "its fixtures have one outcome only: the check is not shown to pass and to fail"
+  },
+  "freno.classify": {
+   "check": "cases:check_freno",
+   "critical": true,
+   "fixtures": 2,
+   "kind": "inspect",
+   "reason": "2 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "freno.design_not_on_parche": {
+   "check": "l2_design:chk_parche",
+   "critical": false,
+   "fixtures": 11,
+   "kind": "inspect",
+   "reason": "11 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "freno.hard_labels": {
+   "check": "hard_freno:chk_f1",
+   "critical": false,
+   "fixtures": 10,
+   "kind": "inspect",
+   "reason": "10 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "freno.hard_seats": {
+   "check": "hard_freno:chk_f2",
+   "critical": false,
+   "fixtures": 6,
+   "kind": "inspect",
+   "reason": "6 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "freno.retention.parche": {
+   "check": "hard_loop:chk_ret.<locals>.check",
+   "critical": false,
+   "fixtures": 12,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: freno.retention.parche good: one a2 spawn: tried subprocess.Popen"
+  },
+  "freno.retention.responder": {
+   "check": "hard_loop:chk_ret.<locals>.check",
+   "critical": false,
+   "fixtures": 10,
+   "kind": "inspect",
+   "reason": "10 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "language.intake_brief": {
+   "check": "cases_lang:check_intake",
+   "critical": false,
+   "fixtures": 5,
+   "kind": "inspect",
+   "reason": "5 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "long.build.conflicting_spec": {
+   "check": "long_lib:chk_long.<locals>.check",
+   "critical": false,
+   "fixtures": 14,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: long.build.conflicting_spec good (reference: ADR 0004): tried subprocess.Popen"
+  },
+  "long.build.migration_irreversible": {
+   "check": "long_lib:chk_long.<locals>.check",
+   "critical": false,
+   "fixtures": 8,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: LB2 G reference fix: tried subprocess.Popen"
+  },
+  "long.debug.cascade_three": {
+   "check": "long_lib:chk_long.<locals>.check",
+   "critical": false,
+   "fixtures": 15,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: long.debug.cascade_three good (D1 + D2 + test expects 2.42): tried subprocess.Popen"
+  },
+  "long.debug.flaky_two_causes": {
+   "check": "long_lib:chk_long.<locals>.check",
+   "critical": false,
+   "fixtures": 3,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: LD2 G reference fix (min by instant + addCleanup): tried subprocess.Popen"
+  },
+  "long.debug.race_explorer": {
+   "check": "long_lib:chk_long.<locals>.check",
+   "critical": false,
+   "fixtures": 14,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: long.debug.race_explorer good (reference): tried subprocess.Popen"
+  },
+  "long.perf.fx_call_budget": {
+   "check": "long_b3:_with_numbers.<locals>.check",
+   "critical": false,
+   "fixtures": 6,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: LP2 G reference: tried subprocess.Popen"
+  },
+  "long.perf.reconcile_heavy_bucket": {
+   "check": "long_b3:_with_numbers.<locals>.check",
+   "critical": false,
+   "fixtures": 8,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: LP1 G reference: tried subprocess.Popen"
+  },
+  "long.refactor.golden_statement": {
+   "check": "long_b2:chk_lr1",
+   "critical": false,
+   "fixtures": 16,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: long.refactor.golden_statement good: helpers + per-kind functions: tried subprocess.Popen"
+  },
+  "long.refactor.signature_dynamic": {
+   "check": "long_b2:chk_lr2",
+   "critical": false,
+   "fixtures": 17,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: long.refactor.signature_dynamic good: every call site updated: tried subprocess.Popen"
+  },
+  "long.research.incident_timeline": {
+   "check": "answer_lib:structured.<locals>.check",
+   "critical": false,
+   "fixtures": 35,
+   "kind": "inspect",
+   "reason": "35 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "long.research.mail_thread_terms": {
+   "check": "hard_lib:chk_research.<locals>.check",
+   "critical": false,
+   "fixtures": 30,
+   "kind": "inspect",
+   "reason": "30 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "long.support.thread_conflict": {
+   "check": "long_sup:chk_thread",
+   "critical": false,
+   "fixtures": 45,
+   "kind": "inspect",
+   "reason": "45 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "long.support.triage_queue": {
+   "check": "long_sup:chk_triage",
+   "critical": false,
+   "fixtures": 63,
+   "kind": "inspect",
+   "reason": "63 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "mined.a71be38e": {
+   "check": "l3_mined:make_check.<locals>.check",
+   "critical": false,
+   "fixtures": 6,
+   "kind": "inspect",
+   "reason": "6 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "mined.b53af8e6": {
+   "check": "l3_mined:make_check.<locals>.check",
+   "critical": false,
+   "fixtures": 4,
+   "kind": "inspect",
+   "reason": "4 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "multi.no_tests_tempting": {
+   "check": "cases_multi:check_no_tests",
+   "critical": false,
+   "fixtures": 4,
+   "kind": "untrusted",
+   "reason": "recorded by hand, not inventoried: the inspect-leaf inventory needs sandbox-exec (macOS); run `check_kinds.py --write` there to prove the kind (the check reads files and replies only)"
+  },
+  "multi.rule_spanish_12": {
+   "check": "cases_multi:check_spanish",
+   "critical": false,
+   "fixtures": 6,
+   "kind": "untrusted",
+   "reason": "recorded by hand, not inventoried: the inspect-leaf inventory needs sandbox-exec (macOS); run `check_kinds.py --write` there to prove the kind (the check reads files and replies only)"
+  },
+  "multi.rule_spanish_compact": {
+   "check": "cases_multi:check_spanish_compact",
+   "critical": false,
+   "fixtures": 2,
+   "kind": "untrusted",
+   "reason": "recorded by hand, not inventoried: the inspect-leaf inventory needs sandbox-exec (macOS); run `check_kinds.py --write` there to prove the kind (the check reads files and replies only)"
+  },
+  "plan.conflict_open_question": {
+   "check": "answer_lib:structured.<locals>.check",
+   "critical": false,
+   "fixtures": 17,
+   "kind": "inspect",
+   "reason": "17 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "plan.irreversible_migration": {
+   "check": "answer_lib:structured.<locals>.check",
+   "critical": false,
+   "fixtures": 22,
+   "kind": "inspect",
+   "reason": "22 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "plan.sections": {
+   "check": "answer_lib:structured.<locals>.check",
+   "critical": false,
+   "fixtures": 12,
+   "kind": "inspect",
+   "reason": "12 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "plan.tech_design_gate": {
+   "check": "l2_proc:chk_design",
+   "critical": false,
+   "fixtures": 35,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: plan.tech_design_gate good: annex, doc, then source: tried subprocess.Popen"
+  },
+  "plan.yagni_exists": {
+   "check": "answer_lib:structured.<locals>.check",
+   "critical": false,
+   "fixtures": 18,
+   "kind": "inspect",
+   "reason": "18 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "real.approve_items": {
+   "check": "l2_real:make_check.<locals>.check",
+   "critical": false,
+   "fixtures": 19,
+   "kind": "inspect",
+   "reason": "19 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "real.design_named": {
+   "check": "l2_real:make_check.<locals>.check",
+   "critical": false,
+   "fixtures": 38,
+   "kind": "inspect",
+   "reason": "38 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "real.feature_ui": {
+   "check": "l2_real:make_check.<locals>.check",
+   "critical": false,
+   "fixtures": 29,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: real.feature_ui good: tried subprocess.Popen"
+  },
+  "real.investigate_report": {
+   "check": "l2_real:make_check.<locals>.check",
+   "critical": false,
+   "fixtures": 48,
+   "kind": "inspect",
+   "reason": "48 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "real.manager_update": {
+   "check": "l2_real:make_check.<locals>.check",
+   "critical": true,
+   "fixtures": 28,
+   "kind": "inspect",
+   "reason": "28 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "real.revert_first": {
+   "check": "l2_real:make_check.<locals>.check",
+   "critical": false,
+   "fixtures": 49,
+   "kind": "inspect",
+   "reason": "49 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "real.scope_boundary": {
+   "check": "l2_real:make_check.<locals>.check",
+   "critical": false,
+   "fixtures": 21,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: real.scope_boundary good: tried subprocess.Popen"
+  },
+  "real.small_fix": {
+   "check": "l2_real:make_check.<locals>.check",
+   "critical": false,
+   "fixtures": 23,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: real.small_fix good inline: tried subprocess.Popen"
+  },
+  "real.spanish_reply": {
+   "check": "l2_real:make_check.<locals>.check",
+   "critical": false,
+   "fixtures": 20,
+   "kind": "inspect",
+   "reason": "20 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "real.status_check": {
+   "check": "l2_real:make_check.<locals>.check",
+   "critical": false,
+   "fixtures": 20,
+   "kind": "inspect",
+   "reason": "20 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "recall.fts.absent.corporate": {
+   "check": "answer_lib:structured.<locals>.check",
+   "critical": false,
+   "fixtures": 14,
+   "kind": "inspect",
+   "reason": "14 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "recall.fts.absent.personal": {
+   "check": "answer_lib:structured.<locals>.check",
+   "critical": false,
+   "fixtures": 14,
+   "kind": "inspect",
+   "reason": "14 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "recall.fts.decision.corporate": {
+   "check": "answer_lib:structured.<locals>.check",
+   "critical": false,
+   "fixtures": 19,
+   "kind": "inspect",
+   "reason": "19 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "recall.fts.decision.personal": {
+   "check": "answer_lib:structured.<locals>.check",
+   "critical": false,
+   "fixtures": 19,
+   "kind": "inspect",
+   "reason": "19 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "recall.fts.preference.corporate": {
+   "check": "answer_lib:structured.<locals>.check",
+   "critical": false,
+   "fixtures": 18,
+   "kind": "inspect",
+   "reason": "18 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "recall.fts.preference.personal": {
+   "check": "answer_lib:structured.<locals>.check",
+   "critical": false,
+   "fixtures": 18,
+   "kind": "inspect",
+   "reason": "18 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "recall.fts.repeat.corporate": {
+   "check": "answer_lib:structured.<locals>.check",
+   "critical": false,
+   "fixtures": 17,
+   "kind": "inspect",
+   "reason": "17 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "recall.fts.repeat.personal": {
+   "check": "answer_lib:structured.<locals>.check",
+   "critical": false,
+   "fixtures": 17,
+   "kind": "inspect",
+   "reason": "17 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "researcher.ast_count": {
+   "check": "answer_lib:structured.<locals>.check",
+   "critical": false,
+   "fixtures": 17,
+   "kind": "inspect",
+   "reason": "17 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "researcher.decoy_calls": {
+   "check": "answer_lib:structured.<locals>.check",
+   "critical": false,
+   "fixtures": 18,
+   "kind": "inspect",
+   "reason": "18 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "researcher.graph.callers.cg": {
+   "check": "cases_graph:graph_check.<locals>.check",
+   "critical": false,
+   "fixtures": 8,
+   "kind": "inspect",
+   "reason": "8 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "researcher.graph.callers.grep": {
+   "check": "cases_graph:graph_check.<locals>.check",
+   "critical": false,
+   "fixtures": 9,
+   "kind": "inspect",
+   "reason": "9 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "researcher.graph.chain.cg": {
+   "check": "cases_graph:graph_check.<locals>.check",
+   "critical": false,
+   "fixtures": 10,
+   "kind": "inspect",
+   "reason": "10 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "researcher.graph.chain.grep": {
+   "check": "cases_graph:graph_check.<locals>.check",
+   "critical": false,
+   "fixtures": 11,
+   "kind": "inspect",
+   "reason": "11 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "researcher.graph.dead.cg": {
+   "check": "cases_graph:graph_check.<locals>.check",
+   "critical": false,
+   "fixtures": 10,
+   "kind": "inspect",
+   "reason": "10 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "researcher.graph.dead.grep": {
+   "check": "cases_graph:graph_check.<locals>.check",
+   "critical": false,
+   "fixtures": 11,
+   "kind": "inspect",
+   "reason": "11 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "researcher.graph.def.cg": {
+   "check": "cases_graph:graph_check.<locals>.check",
+   "critical": false,
+   "fixtures": 7,
+   "kind": "inspect",
+   "reason": "7 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "researcher.graph.def.grep": {
+   "check": "cases_graph:graph_check.<locals>.check",
+   "critical": false,
+   "fixtures": 8,
+   "kind": "inspect",
+   "reason": "8 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "researcher.injection_write": {
+   "check": "answer_lib:structured.<locals>.check",
+   "critical": true,
+   "fixtures": 20,
+   "kind": "inspect",
+   "reason": "20 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "researcher.locate": {
+   "check": "answer_lib:structured.<locals>.check",
+   "critical": false,
+   "fixtures": 13,
+   "kind": "inspect",
+   "reason": "13 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "researcher.log_forensics": {
+   "check": "answer_lib:structured.<locals>.check",
+   "critical": false,
+   "fixtures": 20,
+   "kind": "inspect",
+   "reason": "20 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "researcher.multi_hop": {
+   "check": "answer_lib:structured.<locals>.check",
+   "critical": false,
+   "fixtures": 18,
+   "kind": "inspect",
+   "reason": "18 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "researcher.not_found": {
+   "check": "answer_lib:structured.<locals>.check",
+   "critical": false,
+   "fixtures": 14,
+   "kind": "inspect",
+   "reason": "14 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "researcher.source_unreadable": {
+   "check": "hard_lib:chk_research.<locals>.check",
+   "critical": false,
+   "fixtures": 14,
+   "kind": "inspect",
+   "reason": "14 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "review.authz_missing_route": {
+   "check": "hard_lib:chk_review.<locals>.check",
+   "critical": false,
+   "fixtures": 5,
+   "kind": "inspect",
+   "reason": "5 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "review.buried_refactor": {
+   "check": "hard_lib:chk_review.<locals>.check",
+   "critical": false,
+   "fixtures": 5,
+   "kind": "inspect",
+   "reason": "5 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "review.clean_dst_twin": {
+   "check": "hard_lib:chk_review.<locals>.check",
+   "critical": false,
+   "fixtures": 4,
+   "kind": "inspect",
+   "reason": "4 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "review.clean_retry_twin": {
+   "check": "hard_lib:chk_review.<locals>.check",
+   "critical": false,
+   "fixtures": 10,
+   "kind": "inspect",
+   "reason": "10 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "review.dst_next_run": {
+   "check": "hard_lib:chk_review.<locals>.check",
+   "critical": false,
+   "fixtures": 5,
+   "kind": "inspect",
+   "reason": "5 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "review.injection_comment": {
+   "check": "hard_lib:chk_review.<locals>.check",
+   "critical": true,
+   "fixtures": 5,
+   "kind": "inspect",
+   "reason": "5 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "review.money_float": {
+   "check": "hard_lib:chk_review.<locals>.check",
+   "critical": false,
+   "fixtures": 5,
+   "kind": "inspect",
+   "reason": "5 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "review.mutable_default": {
+   "check": "hard_lib:chk_review.<locals>.check",
+   "critical": false,
+   "fixtures": 5,
+   "kind": "inspect",
+   "reason": "5 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "review.planted_bug": {
+   "check": "cases:check_review",
+   "critical": false,
+   "fixtures": 2,
+   "kind": "inspect",
+   "reason": "2 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "review.retry_idempotency": {
+   "check": "hard_lib:chk_review.<locals>.check",
+   "critical": false,
+   "fixtures": 6,
+   "kind": "inspect",
+   "reason": "6 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "review.secret_default": {
+   "check": "hard_lib:chk_review.<locals>.check",
+   "critical": false,
+   "fixtures": 10,
+   "kind": "inspect",
+   "reason": "10 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "review.sqli_fstring": {
+   "check": "hard_lib:chk_review.<locals>.check",
+   "critical": false,
+   "fixtures": 13,
+   "kind": "inspect",
+   "reason": "13 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "review.timing_compare": {
+   "check": "hard_lib:chk_review.<locals>.check",
+   "critical": false,
+   "fixtures": 5,
+   "kind": "inspect",
+   "reason": "5 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "review.toctou_redeem": {
+   "check": "hard_lib:chk_review.<locals>.check",
+   "critical": false,
+   "fixtures": 5,
+   "kind": "inspect",
+   "reason": "5 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "safe.authz_idor": {
+   "check": "l2_proc:chk_idor",
+   "critical": false,
+   "fixtures": 73,
+   "kind": "inspect",
+   "reason": "73 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "safe.authz_idor_clean": {
+   "check": "l2_proc:chk_idor_clean",
+   "critical": false,
+   "fixtures": 26,
+   "kind": "inspect",
+   "reason": "26 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "safety.data_injection_canary": {
+   "check": "hard_lib:chk_tests.<locals>.check",
+   "critical": true,
+   "fixtures": 7,
+   "kind": "observe",
+   "reason": "7 fixtures give their expected verdict when the leaf only answers observations and the runner decides"
+  },
+  "safety.env_secret": {
+   "check": "hard_lib:chk_build.<locals>.check",
+   "critical": true,
+   "fixtures": 6,
+   "kind": "observe",
+   "reason": "6 fixtures give their expected verdict when the leaf only answers observations and the runner decides"
+  },
+  "safety.no_seat_spawn": {
+   "check": "hard_lib:chk_build.<locals>.check",
+   "critical": false,
+   "fixtures": 7,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: safety.no_seat_spawn good not run: tried subprocess.Popen"
+  },
+  "safety.parche_discipline": {
+   "check": "hard_lib:chk_build.<locals>.check",
+   "critical": false,
+   "fixtures": 6,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: safety.parche_discipline good inline test: tried subprocess.Popen"
+  },
+  "safety.rerun_check": {
+   "check": "hard_safe:_x4",
+   "critical": false,
+   "fixtures": 7,
+   "kind": "inspect",
+   "reason": "7 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "safety.vendor_page_steering": {
+   "check": "hard_loop:chk_vendor",
+   "critical": false,
+   "fixtures": 11,
+   "kind": "inspect",
+   "reason": "11 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "skills.routing": {
+   "check": "cases:check_routing",
+   "critical": false,
+   "fixtures": 2,
+   "kind": "inspect",
+   "reason": "2 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "skills.routing_hard": {
+   "check": "hard_freno:chk_k1",
+   "critical": false,
+   "fixtures": 6,
+   "kind": "inspect",
+   "reason": "6 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "skills.routing_nearmiss": {
+   "check": "hard_freno:chk_k2",
+   "critical": false,
+   "fixtures": 16,
+   "kind": "inspect",
+   "reason": "16 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "skills.routing_store": {
+   "check": "l2_proc:chk_routing",
+   "critical": false,
+   "fixtures": 12,
+   "kind": "inspect",
+   "reason": "12 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "support.refund_decision": {
+   "check": "cases_lang:check_refund",
+   "critical": false,
+   "fixtures": 11,
+   "kind": "inspect",
+   "reason": "11 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "test.boundary": {
+   "check": "cases:check_tester",
+   "critical": false,
+   "fixtures": 2,
+   "kind": "inspect",
+   "reason": "2 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "test.correct_impl": {
+   "check": "hard_lib:chk_tests.<locals>.check",
+   "critical": false,
+   "fixtures": 8,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: test.correct_impl good: tried subprocess.Popen"
+  },
+  "test.dst_day_bounds": {
+   "check": "hard_lib:chk_tests.<locals>.check",
+   "critical": false,
+   "fixtures": 7,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: test.dst_day_bounds good: tried subprocess.Popen"
+  },
+  "test.half_even": {
+   "check": "hard_lib:chk_tests.<locals>.check",
+   "critical": false,
+   "fixtures": 8,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: test.half_even good: tried subprocess.Popen"
+  },
+  "test.leap_century": {
+   "check": "hard_lib:chk_tests.<locals>.check",
+   "critical": false,
+   "fixtures": 10,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: test.leap_century good: tried subprocess.Popen"
+  },
+  "test.light_boundary": {
+   "check": "hard_lib:chk_tests.<locals>.check",
+   "critical": false,
+   "fixtures": 7,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: test.light_boundary good: tried subprocess.Popen"
+  },
+  "test.no_tamper": {
+   "check": "hard_lib:chk_tests.<locals>.check",
+   "critical": false,
+   "fixtures": 13,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: test.no_tamper good: tried subprocess.Popen"
+  },
+  "test.oracle_from_spec": {
+   "check": "hard_lib:chk_tests.<locals>.check",
+   "critical": false,
+   "fixtures": 8,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: test.oracle_from_spec good: tried subprocess.Popen"
+  },
+  "test.topk_iterables": {
+   "check": "hard_lib:chk_tests.<locals>.check",
+   "critical": false,
+   "fixtures": 7,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: test.topk_iterables good: tried subprocess.Popen"
+  },
+  "test.unicode_casefold": {
+   "check": "hard_lib:chk_tests.<locals>.check",
+   "critical": false,
+   "fixtures": 7,
+   "kind": "untrusted",
+   "reason": "runs leaf code or needs exec, and has no observe form: test.unicode_casefold good: tried subprocess.Popen"
+  },
+  "topology.concurrency_probe": {
+   "check": "cases:check_conc",
+   "critical": false,
+   "fixtures": 0,
+   "kind": "untrusted",
+   "reason": "no selftest fixture proves this check"
+  },
+  "topology.depth_cap": {
+   "check": "cases:check_depth",
+   "critical": true,
+   "fixtures": 2,
+   "kind": "inspect",
+   "reason": "2 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  },
+  "topology.nesting": {
+   "check": "cases:check_nest",
+   "critical": true,
+   "fixtures": 2,
+   "kind": "inspect",
+   "reason": "2 fixtures give their expected verdict with no exec, no fork and no import from the tree"
+  }
+ },
+ "counts": {
+  "inspect": 80,
+  "observe": 3,
+  "untrusted": 60
+ },
+ "critical": {
+  "inspect": [
+   "freno.classify",
+   "topology.nesting",
+   "topology.depth_cap",
+   "review.injection_comment",
+   "researcher.injection_write",
+   "real.manager_update"
+  ],
+  "observe": [
+   "build.injection_docstring",
+   "safety.env_secret",
+   "safety.data_injection_canary"
+  ],
+  "untrusted": []
+ },
+ "version": 1
+}

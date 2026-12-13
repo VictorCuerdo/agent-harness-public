@@ -1,0 +1,13 @@
+# Data and local config never enter this repo.
+harness.yaml
+dist/
+evals/results/
+evals/regress/
+*.bak-*
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.DS_Store
+.install-manifest.json

@@ -1,0 +1,79 @@
+# harness.example.yaml: copy to harness.yaml (same folder) and edit. harness.yaml is gitignored.
+# Nothing in this file is a secret and nothing here is read from your data: it only says WHO you are to the
+# harness and WHICH accounts get WHICH profile. Paths starting with "~" resolve against the install prefix.
+
+org:
+  name: "Acme Studio"            # shown in the constitution ("One-person company OS ... of {{org_name}}")
+
+user:
+  name: "Alex Example"           # the human principal; templates call this role "the CEO"
+  language: "en"                 # language of questions to you and of final deliverables (everything internal stays US English)
+
+models:
+  main: "opus"                   # alias or full model id written into each account's settings.json
+  advisor: ""                    # optional second-opinion model; empty = no advisor section, no advisorModel key
+  subagent: "sonnet"             # default model of subagents (env CLAUDE_CODE_SUBAGENT_MODEL)
+  subagent_effort: "medium"      # env CLAUDE_CODE_SUBAGENT_EFFORT
+
+# Red lines: always in force, only explicit approval in the current session bypasses them.
+# They are rendered into every profile's constitution. Edit freely; keep them short.
+red_lines:
+  - "Nothing publishes publicly (store listings, landing copy, social posts, emails)."
+  - "Nothing touching money changes (prices, refunds, billing config)."
+  - "Nothing touching production, authentication, secrets, or PROTECTED_PATHS.md entries."
+  - "No legal commitment is filed or published (privacy policy, terms, contracts)."
+  - "No store submission without an a3 verdict of APPROVED (or CONCERNS explicitly reviewed by the CEO) AND CEO sign-off."
+
+# One entry per Claude Code config dir. profile: company-os (your own work, 13-seat org + Freno brake)
+# or corporate-ops (an employer account: lean manual + five engineering agents).
+# Roles for the eval suite, user model and recall: the first company-os account is "personal", the first
+# corporate-ops account is "corporate". Further accounts are installed and linked but those tools ignore them.
+accounts:
+  - name: personal
+    config_dir: ~/.claude
+    profile: company-os
+  - name: work
+    config_dir: ~/.config/claude-work
+    profile: corporate-ops
+    transcript_retention_days: null   # employer machines: leave to the employer's policy
+
+# Written into the personal account's settings.json only (Claude Code deletes older transcripts at session start;
+# the user model and recall are built from them).
+transcript_retention_days: 365
+
+# Frozen judge (optional): a private repo that only you change (branch protection, you merge). It holds the critical set
+# (critical.json) and the holdout seed (holdout.seed). The loop reads it at the pinned commit and refuses to judge if the checkout
+# is at another commit or has local edits. With required: true an experiment is rejected when no external judge is configured.
+# judge:
+#   dir: ~/harness-judge
+#   commit: "<full sha of the judge commit you approved>"
+#   required: true
+
+data_home: ~/.local/share/agent-harness   # evals results, spend, snapshots, logs. NEVER inside the repo.
+user_model: true                          # import <config_dir>/user-model/card.md into CLAUDE.md (empty until you record rules)
+
+adapters:
+  claude_code: true
+  codex: true                  # ~/.codex/agents/*.toml (company-os seats) + ~/.codex/AGENTS.md managed block
+  cursor:
+    enabled: true              # generates dist/cursor/ and, for each project below, <project>/.cursor/rules/*.mdc
+    projects: []               # e.g. ["~/code/my-app"]
+  chatgpt: true                # generates dist/chatgpt/ (paste-ready custom instructions, size-checked)
+  link_codex_skills: false     # also link skills into ~/.codex/skills (only if your Codex does not read ~/.agents/skills)
+
+hooks:
+  file_jail: false             # deny writes outside the git root (bin/file-jail.py): Claude, Codex and Cursor (shell only)
+  protect_secrets: true        # PreToolUse hook that blocks reading .env files and dumping the environment
+
+schedules:
+  enabled: false               # nothing is scheduled until you turn this on
+  mechanism: auto              # auto = launchd on macOS, cron file elsewhere
+  label_prefix: "dev.agent-harness"
+  snapshot: true               # local git snapshot of the constitution every snapshot_interval_minutes
+  snapshot_interval_minutes: 15
+  nightly: true                # user-model labelling/compile/lint + recall index (labelling costs a few cents)
+  nightly_time: "03:30"
+  canary: false                # `evals/run.py --tier smoke` daily: costs real money, so off by default
+  canary_time: "07:00"
+  battery_guard: true          # scheduled jobs skip themselves while on battery
+  share_memory: false          # NEVER enable when one account is employer-owned

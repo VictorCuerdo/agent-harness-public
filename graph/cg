@@ -1,0 +1,218 @@
+#!/usr/bin/env python3
+"""cg: compact code-graph queries over codebase-memory-mcp's CLI (researcher tool). Python 3 stdlib only.
+
+  cg index [repo] [--mode fast|moderate|full]   idempotent; incremental when files changed (0.1 s when nothing did)
+  cg def <symbol>        where it is defined           (Class.method works)
+  cg callers <symbol>    who calls it                  (CALLS edges + grep-resolved call? lines in files that use it)
+  cg refs <symbol>       every inbound reference       (calls, imports, bare references)
+  cg search <text>       BM25 over names/signatures/docstrings, for "where is the thing that does X"
+  cg unused [path]       functions/methods under path (default: whole repo) with zero inbound edges: dead-code candidates
+  cg drop [repo]         delete that repo's index
+
+Output: `path:line kind symbol | one-line snippet`, at most --limit (50) lines. Never prints more than one line of source.
+`call?` / `ref` lines come from grep inside files the graph says use the symbol: verify them by reading the line.
+Cache: ~/.cache/cg/<personal|corporate> (role from CLAUDE_CONFIG_DIR; outside ~/.agents so snapshots never copy index DBs); override with CG_CACHE.
+"""
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "core"))
+import hcfg  # noqa: E402
+
+BIN = os.environ.get("CG_BIN", str(Path.home() / ".local/bin/codebase-memory-mcp"))
+NOISE = {"File", "Folder", "Module", "Package", "Section", "Project", "Branch", "Decorator"}
+CALLABLE = {"Function", "Method", "Class", "Interface", "Struct", "Route"}
+SAFE = re.compile(r"^[A-Za-z0-9_.$@/-]+$")
+
+
+def cache_dir():
+    if os.environ.get("CG_CACHE"):
+        return os.environ["CG_CACHE"]
+    acct = hcfg.current_role()
+    return str(Path.home() / ".cache/cg" / acct)
+
+
+def tool(name, **flags):
+    Path(cache_dir()).mkdir(parents=True, exist_ok=True)
+    cmd = [BIN, "cli", name]
+    for k, v in flags.items():
+        cmd += [f"--{k.replace('_', '-')}", str(v)]
+    p = subprocess.run(cmd, capture_output=True, text=True, stdin=subprocess.DEVNULL, timeout=1800 if name == "index_repository" else 90, env={"CBM_MAX_FILE_BYTES": "1000000", **os.environ, "CBM_CACHE_DIR": cache_dir(), "CBM_LOG_LEVEL": "error"})
+    out = next((l for l in reversed(p.stdout.splitlines()) if l.startswith("{")), "")
+    if not out:
+        sys.exit(f"cg: {name} failed: {(p.stderr or p.stdout)[-200:].strip()}")
+    return json.loads(out)
+
+
+def cypher(project, query):
+    d = tool("query_graph", project=project, query=query)
+    return d.get("rows", [])
+
+
+def find_repo(arg):
+    return os.path.realpath(arg or os.getcwd())
+
+
+def project_of(repo):
+    """Project whose root_path is repo or its closest ancestor."""
+    best = None
+    for p in tool("list_projects").get("projects", []):
+        r = os.path.realpath(p["root_path"])
+        if (repo == r or repo.startswith(r + os.sep)) and (best is None or len(r) > len(best[1])):
+            best = (p["name"], r)
+    if not best:
+        sys.exit(f"cg: no index for {repo}; run `cg index {repo}` first")
+    return best
+
+
+def is_test(path):
+    parts = path.lower().split("/")
+    return any(x in ("tests", "test", "__tests__", "spec") for x in parts[:-1]) or parts[-1].startswith("test_") or ".test." in parts[-1] or parts[-1].endswith("_test.py")
+
+
+def line_text(root, path, n):
+    try:
+        return Path(root, path).read_text(errors="replace").splitlines()[n - 1].strip()[:110]
+    except (OSError, IndexError):
+        return ""
+
+
+def defs(project, sym, callable_only=False):
+    if not SAFE.match(sym):
+        sys.exit("cg: symbol must match [A-Za-z0-9_.$@/-]+")
+    name = sym.split(".")[-1]
+    rows = cypher(project, f"MATCH (n) WHERE n.name = '{name}' RETURN labels(n), n.file_path, n.start_line, n.qualified_name")
+    out = []
+    for lab, path, line, qn in rows:
+        label = json.loads(lab)[0]
+        if label in NOISE or (callable_only and label not in CALLABLE):
+            continue
+        if "." in sym and not qn.endswith("." + sym):
+            continue
+        out.append({"label": label, "path": path, "line": int(line), "qn": qn})
+    return sorted(out, key=lambda d: (is_test(d["path"]), d["path"], d["line"]))
+
+
+def usage_lines(root, path, name, calls_only):
+    """Grep one file for uses of `name` (and an import alias of it). Skips `.name(` method-style hits."""
+    try:
+        lines = Path(root, path).read_text(errors="replace").splitlines()
+    except OSError:
+        return []
+    names = {name}
+    for l in lines:
+        m = re.search(rf"\b{re.escape(name)}\s+as\s+(\w+)", l)
+        if m:
+            names.add(m.group(1))
+    out = []
+    for i, l in enumerate(lines, 1):
+        s = l.strip()
+        if s.startswith(("#", "//", "*", "def ", "class ", "function ")):
+            continue
+        for n in names:
+            m = re.search(rf"(?<![\w.]){re.escape(n)}\b(\s*\()?", l)
+            if m:
+                kind = "call?" if m.group(1) else "ref"
+                if kind == "call?" or not calls_only:
+                    out.append((i, kind, s[:110]))
+                break
+    return out
+
+
+def inbound(project, root, d, name, calls_only):
+    """Inbound hits for one definition: [(path, line, kind, who, snippet)]."""
+    hits = []
+    rows = cypher(project, "MATCH (a)-[r]->(b) WHERE b.qualified_name = '%s' RETURN type(r), a.file_path, a.name, r.line" % d["qn"])
+    for typ, fp, who, line in rows:
+        if typ == "CALLS" and line:
+            hits.append((fp, int(line), "call", who, line_text(root, fp, int(line))))
+        elif typ in ("USAGE", "IMPORTS", "WRITES", "INHERITS", "DECORATES"):
+            for i, kind, snip in usage_lines(root, fp, name, calls_only):
+                hits.append((fp, i, kind, Path(fp).stem, snip))
+    seen, out = set(), []
+    for h in sorted(set(hits), key=lambda h: (is_test(h[0]), h[0], h[1], h[2] != "call", h[2] != "call?")):
+        if (h[0], h[1]) not in seen:  # one line per location; the graph's `call` wins over grep guesses
+            seen.add((h[0], h[1]))
+            out.append(h)
+    return out
+
+
+def unused(project, prefix, keep):
+    """Functions/methods whose in_degree is 0 (no call, usage, import or test edge). Candidates only: dynamic use is invisible."""
+    flags = {}
+    if prefix:
+        flags["file_pattern"] = prefix if prefix.endswith((".py", ".ts", ".js", ".go", ".rs", ".java")) else prefix.rstrip("/") + "/**"
+    rows = []
+    for label in ("Function", "Method"):
+        off = 0
+        while True:
+            d = tool("search_graph", project=project, label=label, limit=200, offset=off, **flags)
+            rows += [r for r in d.get("results", []) if r["in_degree"] == 0 and keep(r["file_path"]) and not r["name"].startswith("__")]
+            if not d.get("has_more"):
+                break
+            off += 200
+    line = {}
+    for i in range(0, len(rows), 100):  # search_graph omits start_line without --query: fetch lines by qualified name
+        qns = ", ".join("'%s'" % r["qualified_name"].replace("'", "") for r in rows[i:i + 100])
+        line.update({q: int(n) for q, n in cypher(project, f"MATCH (n) WHERE n.qualified_name IN [{qns}] RETURN n.qualified_name, n.start_line")})
+    rows.sort(key=lambda r: (r["file_path"], line.get(r["qualified_name"], 0)))
+    return [f"{r['file_path']}:{line.get(r['qualified_name'], 0)} {r['label'].lower()} {r['name']}" for r in rows]
+
+
+def emit(lines, limit):
+    for l in lines[:limit]:
+        print(l)
+    if len(lines) > limit:
+        print(f"... {len(lines) - limit} more (raise --limit or narrow the symbol)")
+    if not lines:
+        print("no results")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("cmd", choices=["index", "def", "callers", "refs", "search", "unused", "drop"])
+    ap.add_argument("arg", nargs="?", help="symbol / text / repo path")
+    ap.add_argument("--repo", default=None, help="repo root (default: cwd; index/drop take it as the argument)")
+    ap.add_argument("--limit", type=int, default=50)
+    ap.add_argument("--no-tests", action="store_true")
+    ap.add_argument("--mode", default="fast", choices=["fast", "moderate", "full"])
+    a = ap.parse_args()
+    if a.cmd == "index":
+        repo = find_repo(a.arg or a.repo)
+        d = tool("index_repository", repo_path=repo, mode=a.mode)
+        print(f"{d.get('status')} {d.get('project')} nodes={d.get('nodes')} edges={d.get('edges')} cache={cache_dir()}")
+        return 0
+    if a.cmd == "drop":
+        repo = find_repo(a.arg or a.repo)
+        print(tool("delete_project", project_name=project_of(repo)[0]) and "dropped")
+        return 0
+    if not a.arg and a.cmd != "unused":
+        sys.exit(f"cg: {a.cmd} needs an argument")
+    project, root = project_of(find_repo(a.repo))
+    keep = (lambda p: not is_test(p)) if a.no_tests else (lambda p: True)
+    out = []
+    if a.cmd == "def":
+        out = [f"{d['path']}:{d['line']} {d['label'].lower()} {d['qn'].split(project + '.', 1)[-1]}" for d in defs(project, a.arg) if keep(d["path"])]
+    elif a.cmd == "unused":
+        out = unused(project, a.arg, keep)
+    elif a.cmd == "search":
+        r = tool("search_graph", project=project, query=a.arg, limit=a.limit * 2).get("results", [])
+        out = [f"{x['file_path']}:{x['start_line']} {x['label'].lower()} {x['name']}" for x in r if keep(x["file_path"])]
+    else:
+        name = a.arg.split(".")[-1]
+        for d in defs(project, a.arg, callable_only=True):
+            if not keep(d["path"]):
+                continue
+            out.append(f"# {d['path']}:{d['line']} {d['label'].lower()} {d['qn'].split(project + '.', 1)[-1]}")
+            out += [f"{p}:{n} {k} {who} | {snip}" for p, n, k, who, snip in inbound(project, root, d, name, a.cmd == "callers") if keep(p)]
+    emit(out, a.limit)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

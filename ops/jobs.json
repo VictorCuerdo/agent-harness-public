@@ -1,0 +1,8 @@
+{
+  "jobs": [
+    {"name": "nightly", "cmd": ["/bin/bash", "{ops}/nightly.sh"], "cadence": "daily", "min_gap_h": 6, "needs_ac": true,
+     "timeout_s": 3600, "retry_after_h": 3, "stale_after_h": 36, "status_file": "nightly-status.json"},
+    {"name": "canary", "cmd": ["/bin/bash", "{ops}/canary.sh"], "cadence": "daily", "min_gap_h": 6, "needs_ac": true,
+     "timeout_s": 14400, "retry_after_h": 6, "stale_after_h": 60, "status_file": "canary-status.json"}
+  ]
+}

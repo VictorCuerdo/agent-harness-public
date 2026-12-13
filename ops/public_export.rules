@@ -1,0 +1,39 @@
+# What ops/public_export.py leaves out of the public copy. One pattern per line, matched against the path from the
+# repo root: a pattern ending in / drops that whole directory, any other pattern is a glob (fnmatch, * crosses /).
+# A line starting with ! keeps a path that a later pattern would drop (shared libraries inside a dropped family).
+# A pattern that matches nothing is reported, so a stale line shows up instead of hiding a leak.
+# The private repo stays the source of truth; this file is reviewed like code.
+
+# --- Eval answers: published, they would stop measuring anything (training data, or a model that reads the repo).
+evals/oracles/
+evals/solutions/
+evals/CATALOG*.md
+evals/fuzz/
+evals/mined/
+evals/holdout.seed
+
+# --- Case families graded with hidden oracles: their checkers and fixtures name the planted bugs. Without their
+# modules, run.py skips them (it already tolerates a missing family); the core and language cases stay as a demo.
+!evals/hard_lib.py
+!evals/long_lib.py
+evals/cases_hard.py
+evals/hard_*.py
+evals/cases_long.py
+evals/long_*.py
+evals/cases_l2.py
+evals/l2_*.py
+evals/l3_mined.py
+evals/cases_graph.py
+evals/cases_regress.py
+evals/structured_cases.py
+evals/fixtures/G_*/
+evals/fixtures/L_*/
+evals/fixtures/h_*/
+evals/fixtures/l2_*/
+# their tooling and tests
+evals/audit_oracles.py
+evals/fuzz_graders.py
+evals/test_l3_mined.py
+
+# --- Notes about the private setup (how the export is built, what was left out of it and why).
+EXPORT_REPORT.md

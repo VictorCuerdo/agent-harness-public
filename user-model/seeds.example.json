@@ -1,0 +1,10 @@
+{
+  "_comment": "Copy to <data home>/user-model-seeds.json and edit. memory: feedback-memory file stem -> [id, account|null, '*'|'project', contexts, when, do, autonomy, kind]. candidates: [id, scope account, contexts, when, do, autonomy, kind, source, status, evidence]. Seeds are your own stated preferences: they are data and never belong in the repo.",
+  "memory": {
+    "feedback-example-stem": ["format.example.short-replies", null, "*", ["*"], "replying to the user", "keep replies under five lines unless asked", "act", "format"]
+  },
+  "candidates": [
+    ["policy.redline.approval-not-standing", "both", ["*"], "a learned approval pattern could cover publish, money, production, auth, legal or store actions",
+     "never treat it as standing authorization; improve the ask: one batch, numbered, recommendation first, rollback named", "ask", "intervention", "stated", "pinned", ["docs/DESIGN.md"]]
+  ]
+}

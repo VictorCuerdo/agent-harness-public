@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "_comment": "Data, not code. install.sh renders this to <harness home>/user-model/accounts.json (never into the repo). Maps Claude Code project dirs to an account so corporate transcripts are labelled only through the corporate account. Edit the copy, not this file.",
+  "home": "{{home}}",
+  "default": "personal",
+  "corporate_patterns": [],
+  "memory_file_patterns": [],
+  "ignore_dir_prefixes": ["-private"],
+  "projects": {},
+  "review": []
+}

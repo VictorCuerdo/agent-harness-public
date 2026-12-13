@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Portable guard: a commit that touches a path listed in PROTECTED_PATHS.md needs APPROVED_BY_CEO=1.
+# Install: chmod +x .githooks/pre-commit && git config core.hooksPath .githooks
+# PROTECTED_PATHS.md: one shell glob per line; a trailing / protects the whole directory (# lines and blanks ignored).
+set -eu
+root="$(git rev-parse --show-toplevel)"
+list="$root/PROTECTED_PATHS.md"
+[ -f "$list" ] || exit 0
+[ "${APPROVED_BY_CEO:-0}" = "1" ] && exit 0
+hits=""
+# -z: NUL-separated, so names with spaces or quotes survive (core.quotePath is irrelevant).
+while IFS= read -r -d '' f; do
+  while IFS= read -r pat; do
+    case "$pat" in ""|\#*) continue;; esac
+    # shellcheck disable=SC2254
+    case "$f" in $pat|$pat*) hits="$hits\n  $f  (matches $pat)";; esac
+  done < "$list"
+done < <(git diff --cached --name-only -z)
+if [ -n "$hits" ]; then
+  printf 'Protected paths in this commit:%b\nExplicit CEO approval in the current session is required; then commit with APPROVED_BY_CEO=1.\n' "$hits" >&2
+  exit 1
+fi

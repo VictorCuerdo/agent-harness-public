@@ -1,0 +1,9 @@
+{
+  "env": {"CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS": "4"},
+  "cleanupPeriodDays": "{{transcript_retention_days}}",
+  "autoCompactWindow": 400000,
+  "permissions": {
+    "ask": ["Bash(git commit:*)", "Bash(git push:*)", "Bash(git reset:*)", "Bash(rm:*)"],
+    "deny": ["Bash(rm -rf:*)"]
+  }
+}

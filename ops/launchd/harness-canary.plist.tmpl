@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>{{label_prefix}}.harness-canary</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>{{harness_home}}/ops/canary.sh</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <dict><key>Hour</key><integer>{{canary_hour}}</integer><key>Minute</key><integer>{{canary_minute}}</integer></dict>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key><string>{{home}}/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+    <key>HOME</key><string>{{home}}</string>
+    <key>HARNESS_HOME</key><string>{{harness_home}}</string>
+    <key>HARNESS_DATA</key><string>{{harness_data}}</string>
+    <key>HARNESS_BATTERY_GUARD</key><string>{{battery_guard}}</string>
+  </dict>
+  <key>StandardOutPath</key><string>{{harness_data}}/ops/logs/canary.log</string>
+  <key>StandardErrorPath</key><string>{{harness_data}}/ops/logs/canary.log</string>
+  <key>ProcessType</key><string>Background</string>
+  <key>LowPriorityIO</key><true/>
+  <key>Nice</key><integer>10</integer>
+</dict>
+</plist>

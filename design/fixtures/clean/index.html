@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltmarsh Tides</title>
+<meta name="description" content="Tide times for one small harbour, one page.">
+<style>
+/* Hallmark · fixture · custom direction · critique: one idea per screen, the tide is the layout. */
+:root {
+  --paper: #f4efe3;
+  --ink: #17262b;
+  --ink-soft: #3d5258;
+  --sea: #0b5c63;
+  --sea-wash: #d6e6e1;
+  --rule: #c9c2ae;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-2: 1.75rem;
+  --step-5: clamp(2.75rem, 7vw + 1rem, 6rem);
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  --measure: 62rem;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.55;
+}
+.wrap { max-width: var(--measure); margin: 0 auto; padding: 0 var(--gutter); }
+.screen { min-height: 70svh; display: flex; align-items: center; border-bottom: 1px solid var(--rule); }
+.screen > .wrap { padding-top: 4rem; padding-bottom: 4rem; width: 100%; }
+h1, h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+  margin: 0 0 1.25rem;
+}
+h1 { font-size: var(--step-5); line-height: 1.02; max-width: 14ch; }
+h2 { font-size: var(--step-2); line-height: 1.15; }
+p { margin: 0 0 1.5rem; max-width: 48ch; color: var(--ink-soft); }
+.action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  background: var(--sea);
+  color: var(--paper);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 0.25rem;
+}
+.action:hover { background: var(--ink); }
+.action:active { background: var(--ink); transform: translateY(1px); }
+:focus-visible { outline: 3px solid var(--sea); outline-offset: 3px; }
+
+.curve { width: 100%; max-width: 40rem; height: auto; display: block; margin-top: 2rem; }
+.curve path { fill: none; stroke: var(--sea); stroke-width: 3; }
+.curve .fill { fill: var(--sea-wash); stroke: none; }
+.curve line { stroke: var(--rule); stroke-width: 1; }
+.marker { fill: var(--ink); animation: bob 5s ease-in-out infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .marker { animation: none; } }
+
+.times { width: 100%; max-width: 36rem; border-collapse: collapse; font-size: var(--step-0); }
+.times th, .times td { text-align: left; padding: 0.75rem 0; border-bottom: 1px solid var(--rule); }
+.times th { font-weight: 600; color: var(--ink); }
+.times td { font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+.note { font-size: var(--step--1); }
+footer { padding: 2.5rem 0; font-size: var(--step--1); color: var(--ink-soft); }
+footer a { color: var(--sea); display: inline-flex; align-items: center; min-height: 2.75rem; }
+</style>
+</head>
+<body>
+<main>
+  <section class="screen" id="top">
+    <div class="wrap">
+      <h1>Next high water at Saltmarsh: 06:42.</h1>
+      <p>One page: when the harbour floods and when it drains.</p>
+      <a class="action" href="#week">See the week</a>
+    </div>
+  </section>
+
+  <section class="screen">
+    <div class="wrap">
+      <h2>The curve is the day.</h2>
+      <p>The line climbs to high water, falls to low, and climbs again. The dot marks now.</p>
+      <svg class="curve" viewBox="0 0 400 140" role="img" aria-label="Tide height across one day, two highs and two lows">
+        <path class="fill" d="M0 140 L0 90 C50 10 100 10 150 70 C190 120 230 120 270 70 C310 10 360 10 400 90 L400 140 Z"/>
+        <line x1="0" y1="70" x2="400" y2="70"/>
+        <path d="M0 90 C50 10 100 10 150 70 C190 120 230 120 270 70 C310 10 360 10 400 90"/>
+        <circle class="marker" cx="150" cy="70" r="7"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="screen" id="week">
+    <div class="wrap">
+      <h2>This week, high water.</h2>
+      <table class="times">
+        <thead><tr><th scope="col">Day</th><th scope="col">Morning</th><th scope="col">Evening</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Mon</th><td>06:42</td><td>19:03</td></tr>
+          <tr><th scope="row">Tue</th><td>07:25</td><td>19:48</td></tr>
+          <tr><th scope="row">Wed</th><td>08:09</td><td>20:31</td></tr>
+          <tr><th scope="row">Thu</th><td>08:52</td><td>21:14</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Times are local and rounded to the minute.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap"><a href="#top">Back to the top</a></div>
+</footer>
+</body>
+</html>

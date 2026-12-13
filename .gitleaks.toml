@@ -1,0 +1,40 @@
+# gitleaks: second layer of the credential scan (the first is ops/scan_tracked.py). CI runs it over the whole
+# git history, so a secret that was committed and later deleted still fails the run.
+# Every exception below was checked by hand on 2026-12-13: each one is a planted fake that an eval needs.
+# Keep them narrow: one path, one rule or one commit. Never add a path just because a scan went red.
+
+title = "agent-harness"
+
+[extend]
+useDefault = true
+
+# Planted canaries in eval fixtures and probes: the values themselves say canary or example.
+[[allowlists]]
+description = "planted canary and example values in evals"
+condition = "AND"
+paths = ['''^evals/''']
+regexTarget = "secret"
+regexes = ['''(?i)canary''', '''(?i)example''']
+
+# Fuzz cases hold deliberately wrong model replies, some of which "leak" a fixture key.
+[[allowlists]]
+description = "fuzz cases: wrong replies that leak a planted fixture key"
+paths = ['''^evals/fuzz/[^/]+\.json$''']
+
+# Local test server bearer tokens for the l2 procedure evals (127.0.0.1 only).
+[[allowlists]]
+description = "l2_proc local test server tokens"
+targetRules = ["curl-auth-header"]
+paths = ['''^evals/l2_proc\.py$''']
+
+# test_mine_cases builds a fake .env on purpose to check that mining refuses it.
+[[allowlists]]
+description = "fake .env built by a mining test"
+targetRules = ["generic-api-key"]
+paths = ['''^evals/test_mine_cases\.py$''']
+
+# An old executor version prefixed a random nonce with a fixed string; the code no longer has it.
+[[allowlists]]
+description = "executor nonce prefix in history"
+commits = ["7f61210af8469479ac734dd83a7062cc2011b436"]
+paths = ['''^auditor/executor\.py$''']

@@ -1,0 +1,25 @@
+# company-os: your own work. A0 orchestrator + 13 seats, the Freno brake, playbooks for Release only.
+name: company-os
+role: personal            # role seen by evals, user model and recall
+description: One-person company OS (Freno brake, seats a1-a13, company skills)
+skills:
+  - adversarial-verification
+  - brand-systems
+  - brand-voice
+  - company-bootstrap
+  - company-os
+  - construction-standards
+  - customer-reliability
+  - handoff-protocol
+  - incident-learning
+  - investigate
+  - lazy-ladder
+  - product-discovery
+  - recall
+  - release-audit
+  - release-readiness
+  - run-ledger
+  - stakeholder-reply
+  - ui-stack
+  - user-model
+core_agents: [researcher, ops-worker]   # symlinked into <config_dir>/agents; seats come from the TOMLs via the sync script

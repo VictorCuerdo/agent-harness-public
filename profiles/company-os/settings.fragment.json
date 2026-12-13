@@ -1,0 +1,5 @@
+{
+  "env": {"CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS": "6"},
+  "cleanupPeriodDays": "{{transcript_retention_days}}",
+  "autoCompactWindow": 400000
+}

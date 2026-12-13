@@ -1,0 +1,11 @@
+# corporate-ops: an employer-owned account. Lean manual, five engineering agents, no company org, no brake.
+name: corporate-ops
+role: corporate
+description: Lean operating manual with researcher, planner, builder, tester, reviewer (+ ops-worker)
+skills:
+  - investigate
+  - recall
+  - run-ledger
+  - stakeholder-reply
+  - user-model
+core_agents: [researcher, planner, builder, tester, reviewer, ops-worker]

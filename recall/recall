@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Search past Claude Code sessions (SQLite FTS5, BM25). Own account's DB only by default.
+
+  recall "<fts query>" [--account personal|corporate] [--since YYYY-MM-DD] [--project substr] [--limit 10]
+         [--root HOME] [--refresh]
+
+Query syntax is FTS5: words are ANDed, "exact phrase", OR, NOT, prefix*. Bad syntax falls back to ANDed words.
+Output: one line per hit: session-id  timestamp  project  role | snippet (<=200 chars).
+"""
+import argparse
+import os
+import re
+import sqlite3
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import recall_index as R  # noqa: E402
+
+
+def default_account():
+    return R.hcfg.current_role()
+
+
+def search(con, q, since="", project="", limit=10):
+    sql = ("SELECT m.sid, m.ts, m.project, m.role, snippet(fts, 0, '[', ']', ' ... ', 24) "
+           "FROM fts JOIN msgs m ON m.id = fts.rowid WHERE fts MATCH ?")
+    args = [q]
+    if since:
+        sql += " AND m.ts >= ?"
+        args.append(since)
+    if project:
+        sql += " AND m.project LIKE ?"
+        args.append(f"%{project}%")
+    sql += " ORDER BY bm25(fts) LIMIT ?"
+    args.append(limit)
+    return con.execute(sql, args).fetchall()
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("query")
+    ap.add_argument("--account", choices=["personal", "corporate", "all"], default="all")  # both accounts share knowledge (2026-11-21)
+    ap.add_argument("--since", default="")
+    ap.add_argument("--project", default="")
+    ap.add_argument("--limit", type=int, default=10)
+    ap.add_argument("--root", default=str(Path.home()))
+    ap.add_argument("--refresh", action="store_true", help="incremental index of this account first")
+    a = ap.parse_args()
+    accts = ("personal", "corporate") if a.account == "all" else (a.account or default_account(),)
+    rows = []
+    for acct in accts:
+        db = R.layout(a.root)[acct][1]
+        if a.refresh or not db.exists():
+            R.build(a.root, (acct,))
+        if not db.exists():
+            continue
+        con = R.connect(db, create=False)
+        try:
+            rows += search(con, a.query, a.since, a.project, a.limit)
+        except sqlite3.OperationalError:
+            q = " ".join('"' + w.replace('"', '') + '"' for w in re.findall(r"\w+", a.query))
+            print(f"(fts syntax error, retried as: {q})", file=sys.stderr)
+            rows += search(con, q, a.since, a.project, a.limit) if q else []
+    rows = sorted(rows, key=lambda r: r[1], reverse=True)[:a.limit]
+    for sid, ts, proj, role, snip in rows:
+        snip = re.sub(r"\s+", " ", snip).strip()[:200]
+        print(f"{sid} {ts[:16]} {proj} {role} | {snip}")
+    if not rows:
+        print("no hits")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

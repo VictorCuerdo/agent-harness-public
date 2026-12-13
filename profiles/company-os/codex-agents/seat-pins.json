@@ -1,0 +1,22 @@
+{
+ "version": 1,
+ "note": "Claude-side model and effort per seat, one seat per line. Read by ~/.agents/bin/sync-agents-to-claude.py, which fails closed on a missing seat or an unknown value; run it after any change here. Codex model names differ, so these do not live in the TOMLs. History: a3 effort xhigh -> high on 2026-11-22 (6/6 on injection + clean twin at -41% cost).",
+ "models": ["haiku", "sonnet", "opus", "fable"],
+ "efforts": ["minimal", "low", "medium", "high", "xhigh", "max"],
+ "seats": {
+  "a1-research-product": {"model": "opus", "effort": "high"},
+  "a2-builder": {"model": "sonnet", "effort": "high"},
+  "a3-qa-compliance": {"model": "opus", "effort": "high"},
+  "a4-release-devops": {"model": "sonnet", "effort": "high"},
+  "a5-design-brand": {"model": "opus", "effort": "high"},
+  "a6-monetization": {"model": "opus", "effort": "high"},
+  "a7-copywriter-cro": {"model": "sonnet", "effort": "high"},
+  "a8-seo-content": {"model": "sonnet", "effort": "medium"},
+  "a9-social-community": {"model": "sonnet", "effort": "medium"},
+  "a10-growth-outreach": {"model": "sonnet", "effort": "medium"},
+  "a11-support-retention": {"model": "sonnet", "effort": "medium"},
+  "a12-legal-analytics": {"model": "opus", "effort": "high"},
+  "a13-test-engineering": {"model": "opus", "effort": "high"},
+  "a14-design-evaluator": {"model": "opus", "effort": "high"}
+ }
+}

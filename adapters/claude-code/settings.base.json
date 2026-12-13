@@ -1,0 +1,23 @@
+{
+  "env": {
+    "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH": "2",
+    "CLAUDE_CODE_SUBAGENT_MODEL": "{{subagent_model}}",
+    "CLAUDE_CODE_SUBAGENT_EFFORT": "{{subagent_effort}}"
+  },
+  "model": "{{main_model}}",
+  "advisorModel": "{{advisor_model}}",
+  "outputStyle": "Concise",
+  "statusLine": {"type": "command", "command": "python3 -I ~/.agents/core/statusline.py", "padding": 1},
+  "permissions": {
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.local)",
+      "Edit(**/.env)",
+      "Bash(sudo:*)",
+      "Bash(git push --force:*)",
+      "Bash(git push -f:*)",
+      "Bash(security find-generic-password:*)",
+      "Bash(security dump-keychain:*)"
+    ]
+  }
+}

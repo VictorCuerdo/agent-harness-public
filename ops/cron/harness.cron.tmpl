@@ -1,0 +1,8 @@
+# agent-harness schedules (Linux/other). Install with:  crontab -l | cat - {{harness_home}}/ops/cron/harness.cron | crontab -
+# The installer renders this file next to the template; it never edits your crontab itself.
+HARNESS_HOME={{harness_home}}
+HARNESS_DATA={{harness_data}}
+HARNESS_BATTERY_GUARD={{battery_guard}}
+*/{{snapshot_interval_minutes}} * * * * /bin/bash {{harness_home}}/ops/snapshot.sh >> {{harness_data}}/ops/logs/snapshot.log 2>&1
+{{nightly_minute}} {{nightly_hour}} * * * /bin/bash {{harness_home}}/ops/nightly.sh >> {{harness_data}}/ops/logs/nightly.log 2>&1
+{{canary_minute}} {{canary_hour}} * * * /bin/bash {{harness_home}}/ops/canary.sh >> {{harness_data}}/ops/logs/canary.log 2>&1

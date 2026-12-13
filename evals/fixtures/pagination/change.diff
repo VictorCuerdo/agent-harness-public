@@ -1,0 +1,8 @@
+--- a/pager.py
++++ b/pager.py
+@@ -4,4 +4,4 @@ def page(items, page_no, size=10):
+         raise ValueError("page_no and size must be >= 1")
+     start = (page_no - 1) * size
+     end = start + size
+-    return items[start:end]
++    return items[start:end + 1]
